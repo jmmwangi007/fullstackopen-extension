@@ -2,14 +2,14 @@ import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import blogService from '../services/blogs'
 import NotFound from './NotFound'
-import { useUser } from '../context/UserContext'
+import { useUserStore } from '../stores/userStore'
 import { useNotificationStore } from '../stores/notificationStore'
 
 const Blog = () => {
   const { id } = useParams()
   const [blogs, setBlogs] = useState(null)
   const [comment, setComment] = useState('')
-  const { user } = useUser()
+  const user = useUserStore((state) => state.user)
   const setNotification = useNotificationStore((state) => state.setNotification)
 
   useEffect(() => {

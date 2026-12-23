@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import blogService from '../services/blogs'
-import { useUser } from '../context/UserContext'
+import { useUserStore } from '../stores/userStore'
 import { useNotificationStore } from '../stores/notificationStore'
 
 const BlogList = () => {
   const [blogs, setBlogs] = useState([])
-  const { user } = useUser()
+  const user = useUserStore((state) => state.user)
   const setNotification = useNotificationStore((state) => state.setNotification)
 
   useEffect(() => {

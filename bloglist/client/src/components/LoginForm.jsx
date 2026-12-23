@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import loginService from '../services/login'
-import { useUser } from '../context/UserContext'
+import { useUserStore } from '../stores/userStore'
 import { useNotificationStore } from '../stores/notificationStore'
 
 const LoginForm = () => {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
-  const { login } = useUser()
+  const login = useUserStore((state) => state.login)
   const navigate = useNavigate()
   const setNotification = useNotificationStore((state) => state.setNotification)
 

@@ -1,14 +1,14 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import blogService from '../services/blogs'
-import { useUser } from '../context/UserContext'
+import { useUserStore } from '../stores/userStore'
 import { useNotificationStore } from '../stores/notificationStore'
 
 const BlogForm = () => {
   const [title, setTitle] = useState('')
   const [author, setAuthor] = useState('')
   const [url, setUrl] = useState('')
-  const { user } = useUser()
+  const user = useUserStore((state) => state.user)
   const navigate = useNavigate()
   const setNotification = useNotificationStore((state) => state.setNotification)
 

@@ -1,8 +1,9 @@
 import { Link, useNavigate } from 'react-router-dom'
-import { useUser } from '../context/UserContext'
+import { useUserStore } from '../stores/userStore'
 
 const NavBar = () => {
-  const { user, logout } = useUser()
+  const user = useUserStore((state) => state.user)
+  const logout = useUserStore((state) => state.logout)
   const navigate = useNavigate()
 
   const handleLogout = () => {
