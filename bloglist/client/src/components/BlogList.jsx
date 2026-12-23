@@ -1,25 +1,24 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import blogService from '../services/blogs'
 import { useUserStore } from '../stores/userStore'
+import { useBlogStore } from '../stores/blogStore'
 import { useNotificationStore } from '../stores/notificationStore'
 
 const BlogList = () => {
-  const [blogs, setBlogs] = useState([])
+  const blogs = useBlogStore((state) => state.blogs)
+  const initialize = useBlogStore((state) => state.initialize)
+  const likeBlog = useBlogStore((state) => state.likeBlog)
+  const removeBlog = useBlogStore((state) => state.removeBlog)
   const user = useUserStore((state) => state.user)
   const setNotification = useNotificationStore((state) => state.setNotification)
 
   useEffect(() => {
-    blogService
-      .getAll()
-      .then(setBlogs)
-      .catch(() => setNotification('failed to load blogs', 'error'))
-  }, [setNotification])
+    initialize().catch(() => setNotification('failed to load blogs', 'error'))
+  }, [initialize, setNotification])
 
   const handleLike = async (blog) => {
     try {
-      const updatedBlog = await blogService.like(blog, user && user.token)
-      setBlogs(blogs.map((b) => (b.id === updatedBlog.id ? updatedBlog : b)))
+      await likeBlog(blog, user && user.token)
     } catch {
       setNotification('failed to like blog', 'error')
     }
@@ -27,8 +26,7 @@ const BlogList = () => {
 
   const handleDelete = async (blog) => {
     try {
-      await blogService.remove(blog.id, user && user.token)
-      setBlogs(blogs.filter((b) => b.id !== blog.id))
+      await removeBlog(blog.id, user && user.token)
       setNotification('blog deleted', 'success')
     } catch {
       setNotification('failed to delete blog', 'error')

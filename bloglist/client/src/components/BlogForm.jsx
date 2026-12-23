@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import blogService from '../services/blogs'
 import { useUserStore } from '../stores/userStore'
+import { useBlogStore } from '../stores/blogStore'
 import { useNotificationStore } from '../stores/notificationStore'
 
 const BlogForm = () => {
@@ -9,6 +9,7 @@ const BlogForm = () => {
   const [author, setAuthor] = useState('')
   const [url, setUrl] = useState('')
   const user = useUserStore((state) => state.user)
+  const addBlog = useBlogStore((state) => state.addBlog)
   const navigate = useNavigate()
   const setNotification = useNotificationStore((state) => state.setNotification)
 
@@ -16,7 +17,7 @@ const BlogForm = () => {
     event.preventDefault()
 
     try {
-      await blogService.create({ title, author, url }, user && user.token)
+      await addBlog({ title, author, url }, user && user.token)
       setNotification('blog created', 'success')
       navigate('/')
     } catch {
