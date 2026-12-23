@@ -1,0 +1,16 @@
+{
+  "name": "bloglist",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full Stack Open - BlogList application (client + server)",
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,green \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "build": "npm --prefix client run build",
+    "start": "npm run build && npm --prefix server run start",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "prettier": "^3.5.3"
+  }
+}
